@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Generated schema artifacts (script outputs, regenerated on demand — never hand-edited)
+# Engine B (rnc2rng) RelaxNG build tree:
+schemas/_rng_build/
+# S0 fallback: localized RNC driver (only if the catalog route ever fails):
+schemas/_local_rnc/
+# Regenerated each RNC run with machine-specific absolute paths:
+schemas/relaxng/catalog.xml
+
+# Factory output (step 2+)
+instances/generated/
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
+
+# Unpacked jing-trang distribution (redundant: the RNC gate uses only tools/*.jar).
+# Keeping the ~340 bundled API-doc/xhtml files out of the repo.
+tools/jing-20181222/

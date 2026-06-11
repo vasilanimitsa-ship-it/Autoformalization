@@ -1,0 +1,93 @@
+# DECISIONS.md — serialization decisions forced by schema validation
+
+Every change the Relax-NG/XSD schemas force on our LegalRuleML templates gets one
+entry here: what we wrote → what the schema required → which workbook/template it
+back-propagates to. This file is the answer sheet to the open items flagged in the
+Cluster-3/Cluster-4 workbooks.
+
+Spec precedence note (Core spec §3.1): where the schemas and the Vocabulary
+disagree, the **Vocabulary takes precedence** — log discrepancies, do not silently
+bend the model. Where the schema is merely stricter as a dialect matter, fix via a
+**semantics-preserving transformation** (e.g. rule-splitting) and record it as such.
+
+Schema pinned: OASIS LegalRuleML Core Spec v1.0, **OASIS Standard, 30 Aug 2021**
+(`legalruleml-core-spec-v1.0-os.zip`). Record your file checksums here after
+download (the OASIS manifest lists official MD5/SHA-1 values):
+- lrml-compact.xsd : sha1 = ____________
+- lrml-compact.rnc : sha1 = ____________
+
+---
+
+## Resolved before the first run (settled from the spec text itself)
+
+### D-01 · RuleML slot syntax: attribute form → key-child + filler-child  [APPLIED]
+- **We wrote (C3/C4 workbooks):** `<ruleml:slot key="operator"><ruleml:Ind iri="op:LE"/></ruleml:slot>`
+- **Spec requires (§5.10.5 + Example 8):** the slot key is the **first child**, the
+  filler the second — RuleML slots take no `@key` attribute:
+  `<ruleml:slot><ruleml:Ind>operator</ruleml:Ind><ruleml:Ind iri="op:LE"/></ruleml:slot>`
+- **Applied in:** golden file #1 throughout (incl. Bearer/AuxiliaryParty slots,
+  which follow spec Example 8: `<ruleml:slot><lrml:Bearer iri=…/><ruleml:Ind>X</ruleml:Ind></ruleml:slot>`).
+- **Back-propagate to:** ALL 12 templates in both workbooks (C3: T-FIN, T-NEG,
+  T-INFO, T-PERM, T-POWER; C4: T-EOD, T-PENALTY, T-GRACE, T-WAIVER, T-CROSS, T-REP)
+  once the schema run confirms.
+
+### D-03 · RuleML-namespace `@key` values are CURIEs — leading colon required  [APPLIED, run 1]
+- **Schema verdict (run 2026-06-11):** `'rule-levratio' is not a valid value of the
+  union type '{http://ruleml.org/spec}key.value'` — on every `ruleml:Rule` and
+  `ruleml:Time` key. LegalRuleML-namespace keys (`ps-levratio`,
+  `accel-penaltyStatement`, `obl-cure`…) passed untouched: bare xsd:ID is correct THERE.
+- **Rule of thumb:** `lrml:* key="x"` (bare) · `ruleml:* key=":x"` (CURIE) ·
+  references to either: `keyref="#x"`. Matches spec §5.11–5.12 and its own
+  example `key=":ruletemplate3"`.
+- **Back-propagate to:** every template that keys a `ruleml:Rule` (all 12).
+
+### D-04 · `ruleml:Ind @iri` rejects `#fragment` — same-document refs become `:name` CURIEs  [APPLIED, run 1]
+- **Schema verdict (run 2026-06-11):** `'#grace-levratio-ctx' is not a valid value
+  of the union type '{http://ruleml.org/spec}iri.value'`.
+- **Applied:** atom-level references to statements/contexts now use empty-prefix
+  CURIEs: `iri=":eod-levratio"`, `iri=":grace-levratio-ctx"`. Ontology CURIEs
+  (`cov:…`, `party:…`, `op:…`) were accepted as-is (XSD checks CURIE *form*;
+  prefix bindings are our job via `lrml:Prefix` — TODO when we add Prefix blocks).
+- **Back-propagate to:** T-EOD (guard atom), T-WAIVER (scope/Waived atoms).
+
+### D-02 · `ruleml:Or` in a rule body → split into two rules  [APPLIED, semantics-preserving]
+- **We wrote (C4 T-PENALTY part B):** one `accel-exercise` rule with
+  `Or(DeclaredDue, AutomaticTrigger)` in the body.
+- **Concern:** LRML profiles *Consumer* RuleML 1.02; disjunctive bodies in the
+  deontic dialect are a known restriction risk.
+- **Applied:** two rules — `accel-exercise-declared` and `accel-exercise-automatic`
+  — with the same head. Logically equivalent (body disjunction ≡ rule set).
+- **Status:** keep split regardless (also cleaner for the defeasible engine).
+
+---
+
+## Risk register — adjudicated by run 1 (2026-06-11, XSD gate)
+
+| # | Construct under test | Verdict (XSD) | Status |
+|---|---|---|---|
+| RISK-1 | `<lrml:Violation keyref="#ps-levratio"/>` in a rule body | **ACCEPTED as written** — no error raised on the construct | **CLOSED** — RNC gate green (jing), 2026-06-11 run 2 |
+| RISK-2 | (retired — pre-resolved as D-02) | — | — |
+| RISK-3 | `<ruleml:Neg>` head + `lrml:Defeater` strength (waiver) | **ACCEPTED as written** | **CLOSED** — RNC gate green (jing), 2026-06-11 run 2 |
+| RISK-4 | Root child order: LegalSources → Times → TemporalCharacteristics → Context×2 → Statements | **ACCEPTED** — this order is canonical-compatible | resolved |
+| RISK-5 | `closure="universal"` / key value forms | closure **ACCEPTED**; key form was the real finding → split into **D-03** | resolved via D-03 |
+| RISK-6 | Leaf edges (`appliesSource`, `inScope`, `appliesPenalty`, `toPrescriptiveStatement`, `forStatus`, `hasStatusDevelopment`, `atTime`) with `@iri`/`@keyref` | **ACCEPTED as written** — entire Penalty/Reparation/Override/Temporal wiring validated | resolved |
+
+Calibration anchors (official OASIS examples in instances/reference/):
+ex8-defeasible **VALID** end-to-end; ex3-deontic & ex6-temporal pass the XSD —
+their flagged refs were my keyref gate not understanding LRML's coreferring
+conventions (lrml `key="x"` ↔ ruleml `key=":x"` ↔ `xml:id="x"` ↔ `keyref="#x"`),
+fixed in validate_xsd.py run 2; residual unresolved refs there are genuine
+fragment-level external references and now surface as warnings, not failures.
+
+## Run log
+
+| Date | Schema file(s) used | Result | Errors → decisions |
+|---|---|---|---|
+| 2026-06-11 | schemas/compact/lrml-compact.xsd (+ruleml.xsd, datatypes/SimpleWithAttributes.xsd) | golden FAIL (13 errors, all one class) · ex8 VALID · ex3/ex6 XSD-clean | 13 errors → D-03 (9 ruleml keys) + D-04 (4 Ind iris); RISK-1/3/4/6 accepted as written |
+| 2026-06-11 (run 2, after fixes) | same | golden #1 VALID · golden2 VALID · ex3/ex6/ex8 XSD-clean (ref-example keyref warnings only) | — (no new schema-forced change) |
+| 2026-06-11 (run 2, RNC gate) | schemas/relaxng/lrml-compact.rnc via **jing** (offline catalog → ruleml/modules-deliberation) | **ALL 5 VALID**: ex3 · ex6 · ex8 · golden #1 · golden2 | S0 gate fix (catalog rewrite target + UTF-8 console); no instance change needed → RISK-1/RISK-3 CLOSED, no D-05 |
+
+## External keyrefs (known, expected to be flagged by the keyref gate only if mistyped)
+- none in golden file #1 — every keyref resolves inside the document by design.
+- golden file #2 (real-agreement instance) will add: `#ps-payment` (Cluster-1
+  payment obligation — defined in a future cluster), to be listed here when added.

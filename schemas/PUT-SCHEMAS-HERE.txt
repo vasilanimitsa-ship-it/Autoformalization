@@ -1,0 +1,4 @@
+Drop your downloaded lrml-compact.xsd and lrml-compact.rnc here.
+If the validator says the schema failed to load, copy the ENTIRE
+xsd-schema/compact/ folder (and xsd-schema/datatypes/ if present)
+from the OASIS zip into this folder, keeping subfolder names.

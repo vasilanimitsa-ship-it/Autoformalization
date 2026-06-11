@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================================
+  GOLDEN FILE #2 - covenant-lrml project (Real SEC Agreement)
+  Target: Section 10.1 (In Balance) and 10.1.1 (Funding of Deficiency)
+  Applies DECISIONS.md fixes: D-01 (Slot structure), D-03 (CURIEs for Rules), 
+  and D-04 (Empty-prefix CURIEs for internal IRI references).
+============================================================================ -->
+<lrml:LegalRuleML
+    xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
+    xmlns:ruleml="http://ruleml.org/spec"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ======================= 1. LEGAL SOURCES =============================== -->
+  <lrml:LegalSources>
+    <lrml:LegalSource key="ls-sec10-1"
+        sameAs="https://example.org/sec-agreement-75002#section-10.1"/>
+    <lrml:LegalSource key="ls-sec10-1-1"
+        sameAs="https://example.org/sec-agreement-75002#section-10.1.1"/>
+  </lrml:LegalSources>
+
+  <!-- ======================= 2. TIMES ======================================= -->
+  <lrml:Times>
+    <!-- D-03: RuleML Time keys must be CURIEs (leading colon) -->
+    <ruleml:Time key=":t-deposit-deadline">
+      <ruleml:Data xsi:type="xs:duration">P5D</ruleml:Data>
+    </ruleml:Time>
+  </lrml:Times>
+
+  <!-- ======================= 3. CONTEXTS ==================================== -->
+  <lrml:Context key="ctx-inbalance">
+    <lrml:appliesSource keyref="#ls-sec10-1"/>
+    <lrml:inScope keyref="#ps-inbalance"/>
+  </lrml:Context>
+
+  <lrml:Context key="ctx-deficiency-funding">
+    <lrml:appliesSource keyref="#ls-sec10-1-1"/>
+    <lrml:inScope keyref="#ps-inbalance"/>
+  </lrml:Context>
+
+  <!-- ======================= 4. STATEMENTS ================================== -->
+  <lrml:Statements key="sts-construction">
+
+    <!-- The Covenant: Borrower must maintain the loan in balance -->
+    <lrml:PrescriptiveStatement key="ps-inbalance">
+      <!-- D-03: RuleML Rule keys must be CURIEs -->
+      <ruleml:Rule key=":rule-inbalance" closure="universal">
+        <ruleml:if>
+          <!-- The test is continuous throughout the loan term -->
+          <ruleml:Atom>
+            <ruleml:Rel iri="cov:TestTriggered"/>
+            <ruleml:Ind iri="time:continuous"/>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <!-- lrml:SuborderList dictates that if Obligation 1 fails, 
+               Obligation 2 (the cure) activates -->
+          <lrml:SuborderList>
+            
+            <!-- ELEMENT 1: The In-Balance Test -->
+            <lrml:Obligation key="obl-inbalance">
+              <!-- D-01: Slot pattern without @key attribute -->
+              <ruleml:slot>
+                <lrml:Bearer iri="party:Borrower"/>
+                <ruleml:Ind>borrower</ruleml:Ind>
+              </ruleml:slot>
+              <ruleml:Atom>
+                <!-- Maps to ontology class: InBalanceTest -->
+                <ruleml:Rel iri="cov:InBalanceTest"/>
+                <ruleml:Var>borrower</ruleml:Var>
+                <ruleml:slot>
+                  <ruleml:Ind>operator</ruleml:Ind>
+                  <ruleml:Ind iri="op:GE"/> <!-- Greater than or equal -->
+                </ruleml:slot>
+                <ruleml:slot>
+                  <ruleml:Ind>metric</ruleml:Ind>
+                  <ruleml:Ind iri="cov:UndisbursedLoanPortion"/>
+                </ruleml:slot>
+                <ruleml:slot>
+                  <ruleml:Ind>threshold</ruleml:Ind>
+                  <ruleml:Ind iri="cov:CostToComplete"/>
+                </ruleml:slot>
+              </ruleml:Atom>
+            </lrml:Obligation>
+
+            <!-- ELEMENT 2: The Balancing Payment (Funding of Deficiency) -->
+            <!-- Holds only if the In-Balance test above is violated -->
+            <lrml:Obligation key="obl-deficiency-funding">
+              <ruleml:slot>
+                <lrml:Bearer iri="party:Borrower"/>
+                <ruleml:Ind>borrower</ruleml:Ind>
+              </ruleml:slot>
+              <ruleml:Atom>
+                <!-- Maps to ontology class: BalancingPayment -->
+                <ruleml:Rel iri="cov:BalancingPayment"/>
+                <ruleml:Var>breach</ruleml:Var>
+                <ruleml:slot>
+                  <ruleml:Ind>depositAccount</ruleml:Ind>
+                  <ruleml:Ind iri="cov:BorrowersFundsAccount"/>
+                </ruleml:slot>
+                <ruleml:slot>
+                  <ruleml:Ind>depositDeadline</ruleml:Ind>
+                  <ruleml:Ind iri=":t-deposit-deadline"/> <!-- D-04: Local Ref -->
+                </ruleml:slot>
+              </ruleml:Atom>
+            </lrml:Obligation>
+
+          </lrml:SuborderList>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+
+  </lrml:Statements>
+</lrml:LegalRuleML>
