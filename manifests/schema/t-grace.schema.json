@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/covenant-lrml/t-grace.schema.json",
+  "title": "T-GRACE Manifest Schema",
+  "description": "Manifest for a Grace Period Modifier (Cluster 4)",
+  "type": "object",
+  "required": ["id", "template", "target_covenant_id", "cure_end_time", "provenance"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9._-]*$",
+      "description": "NCName identifier for this grace period"
+    },
+    "template": {
+      "type": "string",
+      "enum": ["t-grace"]
+    },
+    "target_covenant_id": {
+      "type": "string",
+      "description": "The ID of the covenant this grace period modifies"
+    },
+    "cure_end_time": {
+      "type": "string",
+      "description": "xs:dateTime format string for the end of the cure window"
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_url", "section_id"],
+      "properties": {
+        "source_url": { "type": "string", "format": "uri" },
+        "section_id": { "type": "string" },
+        "char_start": { "type": "integer" },
+        "char_end": { "type": "integer" },
+        "verbatim_sha256": { "type": "string" }
+      }
+    }
+  }
+}

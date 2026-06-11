@@ -1,0 +1,15 @@
+{
+  "id": "waiver_levratio",
+  "template": "t-waiver",
+  "target_covenant_id": "levratio",
+  "roles": {
+    "granter": "party:RequiredLenders"
+  },
+  "provenance": {
+    "source_url": "https://example.org/credit-agreement-2026",
+    "section_id": "9.02",
+    "char_start": 1200,
+    "char_end": 1350,
+    "verbatim_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+  }
+}

@@ -1,0 +1,67 @@
+{#- ===========================================================================
+  t-waiver.lrml.j2 — Waiver Modifier template (Cluster 4).
+  Emits a Defeater-strength block and Override for a specific EoD.
+=========================================================================== -#}
+{% import "macros.j2" as m -%}
+
+{% macro legal_sources(manifest) %}
+<lrml:LegalSource key="ls-{{ manifest.id }}"
+    sameAs="{{ manifest.provenance.source_url }}#section-{{ manifest.provenance.section_id }}"/>
+{% endmacro %}
+
+{% macro contexts(manifest) %}
+<lrml:Context key="ctx-{{ manifest.id }}">
+  <lrml:appliesSource keyref="#ls-{{ manifest.id }}"/>
+  <lrml:inScope keyref="#waiver-grant-{{ manifest.id }}"/>
+</lrml:Context>
+{% endmacro %}
+
+{% macro statements(manifest) %}
+<!-- ~~~~ Waiver for {{ manifest.target_covenant_id }} ~~~~ -->
+<lrml:hasQualification>
+  <lrml:Override over="#waiver-effect-{{ manifest.id }}" under="#eod-{{ manifest.target_covenant_id }}"/>
+</lrml:hasQualification>
+
+<lrml:ConstitutiveStatement key="waiver-grant-{{ manifest.id }}">
+  <ruleml:Rule key="{{ m.ruleml_key('waiver-grant-' ~ manifest.id) }}" closure="universal">
+    <ruleml:if>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:ConsentGiven"/>
+        <ruleml:Ind iri="{{ manifest.roles.granter }}"/>
+        <ruleml:slot>
+          <ruleml:Ind>scope</ruleml:Ind>
+          <ruleml:Ind iri=":eod-{{ manifest.target_covenant_id }}"/>
+        </ruleml:slot>
+      </ruleml:Atom>
+    </ruleml:if>
+    <ruleml:then>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:Waived"/>
+        <ruleml:Ind iri=":eod-{{ manifest.target_covenant_id }}"/>
+      </ruleml:Atom>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:ConstitutiveStatement>
+
+<lrml:ConstitutiveStatement key="waiver-effect-{{ manifest.id }}">
+  <ruleml:Rule key="{{ m.ruleml_key('waiver-effect-' ~ manifest.id) }}" closure="universal">
+    <lrml:hasStrength>
+      <lrml:Defeater key="str-waiver-{{ manifest.id }}"/>
+    </lrml:hasStrength>
+    <ruleml:if>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:Waived"/>
+        <ruleml:Ind iri=":eod-{{ manifest.target_covenant_id }}"/>
+      </ruleml:Atom>
+    </ruleml:if>
+    <ruleml:then>
+      <ruleml:Neg>
+        <ruleml:Atom>
+          <ruleml:Rel iri="cov:EventOfDefault"/>
+          <ruleml:Ind iri="agr:Agreement"/>
+        </ruleml:Atom>
+      </ruleml:Neg>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:ConstitutiveStatement>
+{% endmacro %}

@@ -1,0 +1,34 @@
+{#- ===========================================================================
+  t-grace.lrml.j2 — Grace Period Modifier template (Cluster 4).
+  Emits Times, TemporalCharacteristics, and Context to defer an EoD.
+=========================================================================== -#}
+{% import "macros.j2" as m -%}
+
+{% macro legal_sources(manifest) %}
+<lrml:LegalSource key="ls-{{ manifest.id }}"
+    sameAs="{{ manifest.provenance.source_url }}#section-{{ manifest.provenance.section_id }}"/>
+{% endmacro %}
+
+{% macro times(manifest) %}
+<ruleml:Time key=":t-cure-end-{{ manifest.target_covenant_id }}">
+  <ruleml:Data xsi:type="xs:dateTime">{{ manifest.cure_end_time }}</ruleml:Data>
+</ruleml:Time>
+{% endmacro %}
+
+{% macro temporal_characteristics(manifest) %}
+<lrml:TemporalCharacteristic key="tc-{{ manifest.id }}-1">
+  <lrml:forStatus
+      iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Efficacious"/>
+  <lrml:hasStatusDevelopment
+      iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+  <lrml:atTime keyref="#t-cure-end-{{ manifest.target_covenant_id }}"/>
+</lrml:TemporalCharacteristic>
+{% endmacro %}
+
+{% macro contexts(manifest) %}
+<lrml:Context key="grace-{{ manifest.target_covenant_id }}-ctx">
+  <lrml:appliesTemporalCharacteristics keyref="#tc-{{ manifest.id }}-1"/>
+  <lrml:appliesSource keyref="#ls-{{ manifest.id }}"/>
+  <lrml:inScope keyref="#eod-{{ manifest.target_covenant_id }}"/>
+</lrml:Context>
+{% endmacro %}

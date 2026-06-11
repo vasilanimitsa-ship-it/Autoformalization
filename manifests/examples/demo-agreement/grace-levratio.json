@@ -1,0 +1,13 @@
+{
+  "id": "grace_levratio",
+  "template": "t-grace",
+  "target_covenant_id": "levratio",
+  "cure_end_time": "2026-05-15T23:59:59",
+  "provenance": {
+    "source_url": "https://example.org/credit-agreement-2026",
+    "section_id": "8.01",
+    "char_start": 800,
+    "char_end": 850,
+    "verbatim_sha256": "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+  }
+}

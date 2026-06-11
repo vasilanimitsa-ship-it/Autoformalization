@@ -27,6 +27,13 @@
         "auxiliaryParty": { "type": "string", "description": "IRI of the party to whom the obligation is owed" }
       }
     },
+    "context": {
+      "type": "object",
+      "properties": {
+        "grace_days": { "type": "integer", "minimum": 0 },
+        "notice_required": { "type": "boolean" }
+      }
+    },
     "provenance": {
       "type": "object",
       "required": ["source_url", "section_id"],

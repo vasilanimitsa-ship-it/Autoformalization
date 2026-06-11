@@ -10,7 +10,8 @@
     "auxiliaryParty": "party:Lender"
   },
   "context": {
-    "testing_basis": "time:fiscalQuarterEnd"
+    "testing_basis": "time:fiscalQuarterEnd",
+    "grace_days": 30
   },
   "provenance": {
     "source_url": "https://example.org/credit-agreement-2026",

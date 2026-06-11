@@ -52,7 +52,17 @@
       <lrml:DefeasibleStrength key="str-eod-{{ manifest.id }}"/>
     </lrml:hasStrength>
     <ruleml:if>
+      {%- if manifest.context is defined and manifest.context.grace_days is defined %}
+      <ruleml:And>
+        <lrml:Violation keyref="#ps-{{ manifest.id }}"/>
+        <ruleml:Atom>
+          <ruleml:Rel iri="cov:CureWindowExpired"/>
+          <ruleml:Ind iri=":grace-{{ manifest.id }}-ctx"/>
+        </ruleml:Atom>
+      </ruleml:And>
+      {%- else %}
       <lrml:Violation keyref="#ps-{{ manifest.id }}"/>
+      {%- endif %}
     </ruleml:if>
     <ruleml:then>
       <ruleml:Atom>
