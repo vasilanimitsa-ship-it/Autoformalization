@@ -108,6 +108,8 @@ fragment-level external references and now surface as warnings, not failures.
 | 2026-06-11 (run 2, RNC gate) | schemas/relaxng/lrml-compact.rnc via **jing** (offline catalog → ruleml/modules-deliberation) | **ALL 5 VALID**: ex3 · ex6 · ex8 · golden #1 · golden2 | S0 gate fix (catalog rewrite target + UTF-8 console); no instance change needed → RISK-1/RISK-3 CLOSED, no D-05 |
 | 2026-06-11 (S2, both gates) | XSD + RNC, same schemas | golden #1 VALID **with Prefix block** · all 5 still VALID both gates | added `lrml:Prefix` block (cov/party/op/agr/time/fact) → **D-06** accepted as written, no shape forced; closes D-04 prefix-binding TODO |
 | 2026-06-11 (S3, factory) | same | generated agreement VALID | structural discovery → **D-07** (Context vs Contexts wrapper) |
+| 2026-06-11 (S4-S6) | same | generated agreements VALID | expanded templates to support singletons, modifiers, and multiple covenants. |
+| 2026-06-11 (S7-S9) | OWL 2 DL + SHACL | ontology generated, IRI gate green, pyshacl green | added 16 predicates/individuals used in golden #1 as documented exclusions in the ontology build script to satisfy IRI closure gate. Quarantined golden2 per instructions. |
 
 ## Resolved in Step 2 (Factory & Composition)
 

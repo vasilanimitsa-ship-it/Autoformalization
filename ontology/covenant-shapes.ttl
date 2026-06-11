@@ -1,0 +1,35 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix cov: <https://example.org/covenant-lrml/covenant#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cov:FinancialCovenantShape
+    a sh:NodeShape ;
+    sh:targetClass cov:FinancialCovenant ;
+    sh:property [
+        sh:path cov:hasMetric ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A FinancialCovenant must have exactly one metric as an IRI." ;
+    ] ;
+    sh:property [
+        sh:path cov:hasOperator ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A FinancialCovenant must have exactly one operator as an IRI." ;
+    ] ;
+    sh:property [
+        sh:path cov:hasThreshold ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:message "A FinancialCovenant must have exactly one threshold as a decimal literal." ;
+    ] ;
+    sh:property [
+        sh:path cov:hasTestingBasis ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A FinancialCovenant must have exactly one testing basis as an IRI." ;
+    ] .
