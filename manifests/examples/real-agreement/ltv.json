@@ -1,0 +1,21 @@
+{
+  "id": "ltv",
+  "template": "t-fin",
+  "metric": {"value": "cov:LoanToValueRatio", "kind": "iri"},
+  "operator": {"value": "op:LE", "kind": "iri"},
+  "threshold": {"value": "51.75", "kind": "literal", "type": "xs:decimal"},
+  "roles": {
+    "bearer": "party:Borrower",
+    "auxiliaryParty": "party:Lender"
+  },
+  "context": {
+    "testing_basis": "time:Continuous"
+  },
+  "provenance": {
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1959023/000121390025005547/ea022831801ex10-1_safe.htm",
+    "section_id": "Summary",
+    "char_start": 444,
+    "char_end": 484,
+    "verbatim_sha256": "1acd5ed487e4cb11830c6751d9b6914adb376e44f7018e6ded6819ce889aa478"
+  }
+}

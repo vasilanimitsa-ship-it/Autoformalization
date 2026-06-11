@@ -1,0 +1,13 @@
+{
+  "id": "grace_nodebt",
+  "template": "t-grace",
+  "target_covenant_id": "nodebt_11_1",
+  "cure_end_time": "2026-02-15T23:59:59",
+  "provenance": {
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1959023/000121390025005547/ea022831801ex10-1_safe.htm",
+    "section_id": "13.1.3",
+    "char_start": 78358,
+    "char_end": 79295,
+    "verbatim_sha256": "971f1da431838f225330c6c2bb466f9e6acf26692416e10da8e0dcc06c4f637a"
+  }
+}

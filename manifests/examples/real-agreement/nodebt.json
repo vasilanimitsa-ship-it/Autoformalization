@@ -1,0 +1,18 @@
+{
+  "id": "nodebt_11_1",
+  "template": "t-neg",
+  "prohibitedAction": "cov:IncurDebt",
+  "roles": {
+    "bearer": "party:Borrower"
+  },
+  "context": {
+    "grace_days": 30
+  },
+  "provenance": {
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1959023/000121390025005547/ea022831801ex10-1_safe.htm",
+    "section_id": "11.1",
+    "char_start": 67878,
+    "char_end": 68421,
+    "verbatim_sha256": "8aa0b8b3afe4fae60c387840918f6615ef18db047f6900f6994777c051328d4e"
+  }
+}
