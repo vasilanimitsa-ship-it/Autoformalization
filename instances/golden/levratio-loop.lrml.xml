@@ -17,6 +17,19 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
+  <!-- ======================= 0 · PREFIXES (CURIE bindings) ================== -->
+  <!-- Binds the ontology CURIEs (cov/party/op/agr/time/fact) used in @iri
+       values throughout this document; closes the D-04 TODO. Canonical IRIs
+       live in pipeline/prefixes.json and the factory shell emits this block.
+       Per schema, lrml:Prefix is an empty element with a CURIE @pre and a
+       required @refID IRI, placed before LegalSources (see DECISIONS.md D-06). -->
+  <lrml:Prefix pre="cov" refID="https://example.org/covenant-lrml/covenant#"/>
+  <lrml:Prefix pre="party" refID="https://example.org/covenant-lrml/party#"/>
+  <lrml:Prefix pre="op" refID="https://example.org/covenant-lrml/op#"/>
+  <lrml:Prefix pre="agr" refID="https://example.org/covenant-lrml/agreement#"/>
+  <lrml:Prefix pre="time" refID="https://example.org/covenant-lrml/time#"/>
+  <lrml:Prefix pre="fact" refID="https://example.org/covenant-lrml/fact#"/>
+
   <!-- ======================= 1 · LEGAL SOURCES (isomorphism) ================= -->
   <lrml:LegalSources>
     <!-- Illustrative clause: "Borrower shall not permit the Total Net Leverage

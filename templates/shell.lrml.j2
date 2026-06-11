@@ -1,0 +1,35 @@
+{#- ===========================================================================
+  shell.lrml.j2 — the document shell (cardinality class 1: one per agreement).
+  HANDOFF §4.2.1. Emits the root <lrml:LegalRuleML> element, the lrml:Prefix
+  block (driven by pipeline/prefixes.json — this is what closes the D-04 TODO),
+  and named insertion points the composer fills with rendered fragments.
+
+  As of S2 only the Prefix block is fully wired; the {% block %} sections are
+  scaffolding that S3 (T-FIN slice) and S4 (composer) populate, in the
+  schema-canonical order (RISK-4): LegalSources -> Times ->
+  TemporalCharacteristics -> Contexts -> Statements (with hasQualification /
+  Override pairs inside Statements).
+
+  Required context:
+    prefixes : ordered mapping {prefix: namespace-IRI}, loaded from
+               pipeline/prefixes.json (the "prefixes" object).
+=========================================================================== -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML
+    xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/"
+    xmlns:ruleml="http://ruleml.org/spec"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  {#- Prefix block — must come first in the root, before LegalSources. Per the
+      schema (modules/prefix_module.rnc, lrml-compact.xsd) a Prefix is an empty
+      element carrying a CURIE-form @pre and a REQUIRED @refID IRI. See D-06. -#}
+{% for pre, iri in prefixes.items() -%}
+  <lrml:Prefix pre="{{ pre }}" refID="{{ iri }}"/>
+{% endfor %}
+{%- block legal_sources %}{% endblock %}
+{%- block times %}{% endblock %}
+{%- block temporal_characteristics %}{% endblock %}
+{%- block contexts %}{% endblock %}
+{%- block statements %}{% endblock %}
+</lrml:LegalRuleML>

@@ -49,6 +49,26 @@ download (the OASIS manifest lists official MD5/SHA-1 values):
   (`cov:…`, `party:…`, `op:…`) were accepted as-is (XSD checks CURIE *form*;
   prefix bindings are our job via `lrml:Prefix` — TODO when we add Prefix blocks).
 - **Back-propagate to:** T-EOD (guard atom), T-WAIVER (scope/Waived atoms).
+- **TODO closed by D-06 (S2):** the `lrml:Prefix` bindings now exist; canonical
+  IRIs live in `pipeline/prefixes.json`.
+
+### D-06 · `lrml:Prefix` block — CURIE bindings for ontology namespaces  [APPLIED, S2 / run 2026-06-11]
+- **We wrote (S2):** one empty `lrml:Prefix` per namespace, placed at the top of
+  the root before `LegalSources`:
+  `<lrml:Prefix pre="cov" refID="https://example.org/covenant-lrml/covenant#"/>`
+  for `cov, party, op, agr, time, fact` (canonical IRIs in `pipeline/prefixes.json`;
+  base host `example.org` chosen as a swappable placeholder per owner).
+- **Schema verdict:** **ACCEPTED as written — no shape forced.** Both gates green
+  (XSD + RNC). Confirmed against `modules/prefix_module.rnc` and `lrml-compact.xsd`:
+  `Prefix` is an empty element with optional CURIE-form `@pre` and **required**
+  `@refID` (datatype pattern `[^:].*`); root content model places `hasPrefix*`
+  first, before the collections — no `<Prefixes>` wrapper in compact syntax. No
+  OASIS reference example exercises Prefix, so this is the project's own
+  precedent.
+- **Authoritative note:** the `cov` IRI here is the one the S7 ontology TTL
+  namespace and the S8 IRI-closure gate must match exactly.
+- **Back-propagate to:** the document shell (`templates/shell.lrml.j2`) emits this
+  block for every generated agreement; closes the D-04 prefix-binding TODO.
 
 ### D-02 · `ruleml:Or` in a rule body → split into two rules  [APPLIED, semantics-preserving]
 - **We wrote (C4 T-PENALTY part B):** one `accel-exercise` rule with
@@ -86,6 +106,7 @@ fragment-level external references and now surface as warnings, not failures.
 | 2026-06-11 | schemas/compact/lrml-compact.xsd (+ruleml.xsd, datatypes/SimpleWithAttributes.xsd) | golden FAIL (13 errors, all one class) · ex8 VALID · ex3/ex6 XSD-clean | 13 errors → D-03 (9 ruleml keys) + D-04 (4 Ind iris); RISK-1/3/4/6 accepted as written |
 | 2026-06-11 (run 2, after fixes) | same | golden #1 VALID · golden2 VALID · ex3/ex6/ex8 XSD-clean (ref-example keyref warnings only) | — (no new schema-forced change) |
 | 2026-06-11 (run 2, RNC gate) | schemas/relaxng/lrml-compact.rnc via **jing** (offline catalog → ruleml/modules-deliberation) | **ALL 5 VALID**: ex3 · ex6 · ex8 · golden #1 · golden2 | S0 gate fix (catalog rewrite target + UTF-8 console); no instance change needed → RISK-1/RISK-3 CLOSED, no D-05 |
+| 2026-06-11 (S2, both gates) | XSD + RNC, same schemas | golden #1 VALID **with Prefix block** · all 5 still VALID both gates | added `lrml:Prefix` block (cov/party/op/agr/time/fact) → **D-06** accepted as written, no shape forced; closes D-04 prefix-binding TODO |
 
 ## External keyrefs (known, expected to be flagged by the keyref gate only if mistyped)
 - none in golden file #1 — every keyref resolves inside the document by design.

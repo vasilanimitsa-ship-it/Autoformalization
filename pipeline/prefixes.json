@@ -1,0 +1,11 @@
+{
+  "_about": "Canonical CURIE prefix bindings for the covenant-lrml factory. The document shell (templates/shell.lrml.j2) emits one <lrml:Prefix pre refID/> per entry, in this order, at the top of every generated LegalRuleML document. These IRIs are AUTHORITATIVE: the S7 ontology TTL namespace and the S8 IRI-closure gate must use the 'cov' value here exactly. The base host is example.org (IETF-reserved for placeholders) and can be swapped for a real/persistent domain later with a one-file change here plus a re-gate of golden #1.",
+  "prefixes": {
+    "cov": "https://example.org/covenant-lrml/covenant#",
+    "party": "https://example.org/covenant-lrml/party#",
+    "op": "https://example.org/covenant-lrml/op#",
+    "agr": "https://example.org/covenant-lrml/agreement#",
+    "time": "https://example.org/covenant-lrml/time#",
+    "fact": "https://example.org/covenant-lrml/fact#"
+  }
+}
