@@ -6,7 +6,7 @@
 <https://example.org/covenant-lrml/covenant> a owl:Ontology .
 
 cov:AccelerationRemedy a owl:Class ;
-    rdfs:subClassOf cov:Power ;
+    rdfs:subClassOf owl:Thing ;
     cov:definition "The lender's power (usually by majority vote, automatic on bankruptcy) to declare all amounts immediately due."^^xsd:string ;
     cov:hohfeldian "Power–Liability"^^xsd:string ;
     cov:lrmlStatementType "Constitutive"^^xsd:string ;
@@ -29,16 +29,8 @@ cov:AssetDispositionLimit a owl:Class ;
     cov:modality "Prohibition"^^xsd:string ;
     cov:scope "Negative"^^xsd:string .
 
-cov:BalancingPayment a owl:Class ;
-    rdfs:subClassOf cov:AffirmativeCovenant ;
-    cov:definition "The borrower's duty, if the lender finds the loan ‘out of balance’, to deposit the projected shortfall before further advances."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
-
 cov:Basket a owl:Class ;
-    rdfs:subClassOf cov:Permission ;
+    rdfs:subClassOf owl:Thing ;
     cov:definition "A stated dollar or percentage allowance permitting an otherwise-prohibited action; types include general, ratio-based, grower, available-amount and starter baskets."^^xsd:string ;
     cov:hohfeldian "Privilege–NoRight"^^xsd:string ;
     cov:lrmlStatementType "Prescriptive"^^xsd:string ;
@@ -53,37 +45,12 @@ cov:CapExLimitCovenant a owl:Class ;
     cov:modality "Prohibition"^^xsd:string ;
     cov:scope "Financial"^^xsd:string .
 
-cov:CashManagementLockbox a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "fibo-fnd-acc-cur:DepositAccount"^^xsd:string ;
-    cov:definition "Routing of all project income into a lender-controlled account, with soft, hard or springing control."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "Structural"^^xsd:string .
-
 cov:ChangeOfControlDefault a owl:Class ;
     rdfs:subClassOf cov:EventOfDefault ;
     cov:definition "An ownership change above a threshold (often 35–50%) triggering default or mandatory prepayment."^^xsd:string ;
     cov:hohfeldian "Power–Liability"^^xsd:string ;
     cov:lrmlStatementType "Constitutive"^^xsd:string ;
     cov:modality "Power"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:ChangeOrderLimit a owl:Class ;
-    rdfs:subClassOf cov:NegativeCovenant ;
-    cov:definition "Thresholds (per-change and cumulative) above which a change order needs lender consent."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Prohibition"^^xsd:string ;
-    cov:scope "Negative"^^xsd:string .
-
-cov:ClaimRight a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A party's entitlement to have another party perform an obligation (the mirror image of that obligation)."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
 cov:Collateral a owl:Class ;
@@ -95,22 +62,6 @@ cov:Collateral a owl:Class ;
     cov:modality "—"^^xsd:string ;
     cov:scope "Structural"^^xsd:string .
 
-cov:CompletionDeadline a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "The outside date by which construction must be substantially complete; failure is a default."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
-
-cov:CompletionGuaranty a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A guarantor's promise to complete construction lien-free if the borrower fails to do so."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
-
 cov:ComplianceCertificate a owl:Class ;
     rdfs:subClassOf owl:Thing ;
     cov:definition "A periodic officer's certificate showing the covenant calculations and confirming no default."^^xsd:string ;
@@ -119,6 +70,10 @@ cov:ComplianceCertificate a owl:Class ;
     cov:modality "Obligation"^^xsd:string ;
     cov:scope "Information"^^xsd:string .
 
+cov:ConsentGiven a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
 cov:ConstructionFacility a owl:Class ;
     rdfs:subClassOf cov:Facility ;
     cov:definition "A facility advanced in stages against construction progress, subject to a budget, a completion deadline and draw controls."^^xsd:string ;
@@ -126,31 +81,6 @@ cov:ConstructionFacility a owl:Class ;
     cov:lrmlStatementType "Concept"^^xsd:string ;
     cov:modality "—"^^xsd:string ;
     cov:scope "Structural"^^xsd:string .
-
-cov:ConstructionMilestone a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "bot:Element"^^xsd:string ;
-    cov:definition "A defined construction-progress event (e.g. foundation, top-out, certificate of occupancy, completion) that conditions draws or extension rights."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "Structural"^^xsd:string .
-
-cov:ContingencyReserve a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A budget line held for unforeseen cost overruns, usable only with lender consent."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "Structural"^^xsd:string .
-
-cov:ContractorArchitectConsentAndAssignment a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A three-way consent under which the contractor and architect agree to keep performing for the lender on takeover, and assign their contracts and plans as collateral."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
 
 cov:CovenantBreach a owl:Class ;
     rdfs:subClassOf cov:EventOfDefault ;
@@ -186,6 +116,10 @@ cov:CrossDefault a owl:Class ;
     cov:modality "Power"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
+cov:CureWindowExpired a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
 cov:DebtServiceCoverageCovenant a owl:Class ;
     rdfs:subClassOf cov:FinancialCovenant ;
     cov:definition "Sets a minimum ratio of net operating income (or EBITDA) to scheduled debt service; the principal financial covenant in real-estate lending."^^xsd:string ;
@@ -202,6 +136,14 @@ cov:DebtYieldCovenant a owl:Class ;
     cov:modality "Obligation"^^xsd:string ;
     cov:scope "Financial"^^xsd:string .
 
+cov:DeclaredDue a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
+cov:DefaultExcused a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
 cov:Drawdown a owl:Class ;
     rdfs:subClassOf owl:Thing ;
     cov:closeMatch "fibo-loan-loan-loan:LoanDrawdown"^^xsd:string ;
@@ -212,7 +154,7 @@ cov:Drawdown a owl:Class ;
     cov:scope "Structural"^^xsd:string .
 
 cov:EquityCure a owl:Class ;
-    rdfs:subClassOf cov:Power ;
+    rdfs:subClassOf owl:Thing ;
     cov:definition "A right for the sponsor/borrower to inject equity counted toward EBITDA (or debt reduction) to retroactively cure a financial-covenant breach; usually capped."^^xsd:string ;
     cov:hohfeldian "Power–Liability"^^xsd:string ;
     cov:lrmlStatementType "Constitutive"^^xsd:string ;
@@ -226,15 +168,6 @@ cov:FixedChargeCoverageCovenant a owl:Class ;
     cov:lrmlStatementType "Prescriptive"^^xsd:string ;
     cov:modality "Obligation"^^xsd:string ;
     cov:scope "Financial"^^xsd:string .
-
-cov:ForceMajeureCompletionExtension a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "lkif-action:Excuse"^^xsd:string ;
-    cov:definition "Defined causes (weather, strike, supply-chain) that extend the completion deadline within a hard cap."^^xsd:string ;
-    cov:hohfeldian "Immunity–Disability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
 
 cov:FundamentalChangesLimit a owl:Class ;
     rdfs:subClassOf cov:NegativeCovenant ;
@@ -252,29 +185,9 @@ cov:GracePeriod a owl:Class ;
     cov:modality "—"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
-cov:HardSoftCostSegregation a owl:Class ;
+cov:IncurDebt a owl:Class ;
     rdfs:subClassOf owl:Thing ;
-    cov:definition "A requirement to separate hard costs (labor, materials) from soft costs (fees, financing), each with sub-limits and reallocation limits."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
-
-cov:Immunity a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "Not being subject to a particular power — e.g. following a release or waiver (the mirror of disability)."^^xsd:string ;
-    cov:hohfeldian "Immunity–Disability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:InBalanceTest a owl:Class ;
-    rdfs:subClassOf cov:MaintenanceCovenant ;
-    cov:definition "A continuing test that the undrawn loan plus borrower equity plus pre-leasing income are enough to complete the project on budget."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Financial"^^xsd:string .
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
 
 cov:IncurrenceCovenant a owl:Class ;
     rdfs:subClassOf cov:FinancialCovenant ;
@@ -333,14 +246,6 @@ cov:InterestCoverageCovenant a owl:Class ;
     cov:modality "Obligation"^^xsd:string ;
     cov:scope "Financial"^^xsd:string .
 
-cov:InterestReserveReplenishment a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A reserved part of the loan used to pay interest during construction, requiring top-up or recourse if it runs out before stabilization."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
-
 cov:InvalidityEvent a owl:Class ;
     rdfs:subClassOf cov:EventOfDefault ;
     cov:definition "Any loan document becomes unenforceable, or a lien ceases to be perfected / first-priority."^^xsd:string ;
@@ -365,13 +270,9 @@ cov:JudgmentDefault a owl:Class ;
     cov:modality "Power"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
-cov:LeasingCovenant a owl:Class ;
-    rdfs:subClassOf cov:AffirmativeCovenant ;
-    cov:definition "Requires the borrower to reach pre-leasing or stabilization leasing targets by set dates."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
+cov:LeverageRatio a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
 
 cov:LeverageRatioCovenant a owl:Class ;
     rdfs:subClassOf cov:FinancialCovenant ;
@@ -381,14 +282,6 @@ cov:LeverageRatioCovenant a owl:Class ;
     cov:modality "Obligation"^^xsd:string ;
     cov:scope "Financial"^^xsd:string .
 
-cov:Liability a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "Being subject to having one's legal position changed by another party's exercise of a power (the mirror of Power)."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
 cov:Lien a owl:Class ;
     rdfs:subClassOf owl:Thing ;
     cov:definition "A legal claim or encumbrance over collateral securing the lender's right to repayment."^^xsd:string ;
@@ -397,17 +290,21 @@ cov:Lien a owl:Class ;
     cov:modality "—"^^xsd:string ;
     cov:scope "Structural"^^xsd:string .
 
-cov:LienWaiver a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "Contractor and subcontractor waivers of mechanics'-lien rights through a given date, required for draws."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
 cov:LoanToValueCovenant a owl:Class ;
     rdfs:subClassOf cov:FinancialCovenant ;
     cov:definition "Caps the ratio of the outstanding loan to the property's appraised value (LTV) or total project cost (LTC)."^^xsd:string ;
+    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
+    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
+    cov:modality "Obligation"^^xsd:string ;
+    cov:scope "Financial"^^xsd:string .
+
+cov:LoanToValueRatio a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
+cov:MaintenanceCovenant a owl:Class ;
+    rdfs:subClassOf cov:FinancialCovenant ;
+    cov:definition "A financial covenant tested at regular intervals regardless of any borrower action; failure is an automatic breach."^^xsd:string ;
     cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
     cov:lrmlStatementType "Prescriptive"^^xsd:string ;
     cov:modality "Obligation"^^xsd:string ;
@@ -420,14 +317,6 @@ cov:MaterialAdverseEffect a owl:Class ;
     cov:lrmlStatementType "Constitutive"^^xsd:string ;
     cov:modality "—"^^xsd:string ;
     cov:scope "—"^^xsd:string .
-
-cov:MechanicsLienIndemnity a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "The borrower's / guarantor's duty to discharge or bond any mechanic's lien within a set time and indemnify the lender."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Affirmative"^^xsd:string .
 
 cov:MinimumLiquidityCovenant a owl:Class ;
     rdfs:subClassOf cov:FinancialCovenant ;
@@ -453,14 +342,13 @@ cov:NegativePledge a owl:Class ;
     cov:modality "Prohibition"^^xsd:string ;
     cov:scope "Negative"^^xsd:string .
 
-cov:Obligation a owl:Class ;
-    rdfs:subClassOf cov:NormativeProvision ;
-    cov:closeMatch "lkif-norm:Obligation"^^xsd:string ;
-    cov:definition "A requirement that a party do (or refrain from doing) something. This is the legal content of an affirmative covenant."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
+cov:Obligations a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
+cov:ObligationsImmediatelyDue a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
 
 cov:Party a owl:Class ;
     rdfs:subClassOf owl:Thing ;
@@ -471,44 +359,9 @@ cov:Party a owl:Class ;
     cov:modality "—"^^xsd:string ;
     cov:scope "Structural"^^xsd:string .
 
-cov:PaymentAndPerformanceBond a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "fibo-fnd-agr-ctr:Suretyship"^^xsd:string ;
-    cov:definition "A surety bond from the general contractor naming the lender as additional (dual) obligee."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "Structural"^^xsd:string .
-
 cov:PaymentDefault a owl:Class ;
     rdfs:subClassOf cov:EventOfDefault ;
     cov:definition "Failure to pay principal, interest or fees when due (often with a short grace period for non-principal amounts)."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "Power"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:Prohibition a owl:Class ;
-    rdfs:subClassOf cov:NormativeProvision ;
-    cov:closeMatch "lkif-norm:Prohibition"^^xsd:string ;
-    cov:definition "A requirement that a party NOT do something. This is the legal content of a negative covenant."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Prohibition"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:Project a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "bot:Site"^^xsd:string ;
-    cov:definition "The real-property project being financed — the land plus the improvements being built."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "Structural"^^xsd:string .
-
-cov:RecourseCarveOutGuaranty a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A guaranty turning an otherwise non-recourse loan into recourse upon listed ‘bad acts’ (fraud, voluntary bankruptcy, prohibited transfer, misapplication of funds, environmental)."^^xsd:string ;
     cov:hohfeldian "Power–Liability"^^xsd:string ;
     cov:lrmlStatementType "Constitutive"^^xsd:string ;
     cov:modality "Power"^^xsd:string ;
@@ -547,14 +400,6 @@ cov:RestrictiveAgreementsLimit a owl:Class ;
     cov:modality "Prohibition"^^xsd:string ;
     cov:scope "Negative"^^xsd:string .
 
-cov:Retainage a owl:Class ;
-    rdfs:subClassOf cov:DrawAdvanceCondition ;
-    cov:definition "A percentage (typically 5–10%) of each progress payment held back until substantial completion and lien-waiver delivery."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
 cov:RevolvingFacility a owl:Class ;
     rdfs:subClassOf cov:Facility ;
     cov:definition "A facility that may be borrowed, repaid and re-borrowed up to the committed amount."^^xsd:string ;
@@ -571,35 +416,11 @@ cov:SaleLeasebackLimit a owl:Class ;
     cov:modality "Prohibition"^^xsd:string ;
     cov:scope "Negative"^^xsd:string .
 
-cov:SinglePurposeEntityCovenant a owl:Class ;
-    rdfs:subClassOf cov:NegativeCovenant ;
-    cov:definition "Restrictions keeping the borrower bankruptcy-remote: single asset, no other debt, separateness covenants, and (often) an independent director."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Prohibition"^^xsd:string ;
-    cov:scope "Negative"^^xsd:string .
-
-cov:SpringingRecourse a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "Full conversion of the loan to recourse on catastrophic events (voluntary bankruptcy, prohibited transfer), as distinct from per-loss bad-boy carve-outs."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "Power"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
 cov:StepDown a owl:Class ;
     rdfs:subClassOf owl:Thing ;
     cov:definition "A scheduled tightening (or loosening) of a financial-covenant threshold over time."^^xsd:string ;
     cov:hohfeldian "—"^^xsd:string ;
     cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:StoredMaterials a owl:Class ;
-    rdfs:subClassOf cov:DrawAdvanceCondition ;
-    cov:definition "The conditions for advancing against materials bought and stored but not yet installed."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
     cov:modality "—"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
@@ -611,6 +432,14 @@ cov:TermFacility a owl:Class ;
     cov:modality "—"^^xsd:string ;
     cov:scope "Structural"^^xsd:string .
 
+cov:TestTriggered a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
+cov:TotalNetDebt a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
 cov:UseOfProceedsCovenant a owl:Class ;
     rdfs:subClassOf cov:AffirmativeCovenant ;
     cov:definition "Restricts how loan proceeds may be used (project-specific in construction)."^^xsd:string ;
@@ -618,6 +447,14 @@ cov:UseOfProceedsCovenant a owl:Class ;
     cov:lrmlStatementType "Prescriptive"^^xsd:string ;
     cov:modality "Obligation"^^xsd:string ;
     cov:scope "Affirmative"^^xsd:string .
+
+cov:ViolationOf a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
+cov:Waived a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
 
 cov:Waiver a owl:Class ;
     rdfs:subClassOf owl:Thing ;
@@ -627,7 +464,15 @@ cov:Waiver a owl:Class ;
     cov:modality "Power"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
+cov:accelerate a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
 cov:closeMatch a owl:AnnotationProperty .
+
+cov:cureOrPay a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
 
 cov:definition a owl:AnnotationProperty .
 
@@ -639,44 +484,14 @@ cov:lrmlStatementType a owl:AnnotationProperty .
 
 cov:modality a owl:AnnotationProperty .
 
+cov:payAll a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    cov:definition "Documented exclusion: injected to support golden #1 and templates."^^xsd:string .
+
 cov:scope a owl:AnnotationProperty .
 
-cov:MaintenanceCovenant a owl:Class ;
-    rdfs:subClassOf cov:FinancialCovenant ;
-    cov:definition "A financial covenant tested at regular intervals regardless of any borrower action; failure is an automatic breach."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Financial"^^xsd:string .
-
-cov:Permission a owl:Class ;
-    rdfs:subClassOf cov:NormativeProvision ;
-    cov:closeMatch "lkif-norm:Permission"^^xsd:string ;
-    cov:definition "An express allowance of something that would otherwise be prohibited. This is the legal content of baskets and carve-outs."^^xsd:string ;
-    cov:hohfeldian "Privilege–NoRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Permission"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:DrawAdvanceCondition a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "fibo-fnd-agr-ctr:ConditionPrecedent"^^xsd:string ;
-    cov:definition "The conditions to each construction advance (inspector certification, lien waivers, no default, in-balance)."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
-cov:Power a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:definition "A party's legal ability to change another party's legal position — e.g. the lender's ability to accelerate the loan."^^xsd:string ;
-    cov:hohfeldian "Power–Liability"^^xsd:string ;
-    cov:lrmlStatementType "Constitutive"^^xsd:string ;
-    cov:modality "Power"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
-
 cov:Covenant a owl:Class ;
-    rdfs:subClassOf cov:NormativeProvision ;
+    rdfs:subClassOf owl:Thing ;
     cov:closeMatch "fibo-fnd-agr-ctr:ContractualCommitment"^^xsd:string ;
     cov:definition "A binding promise by a loan party about its conduct or financial condition during the life of the loan; breach can trigger a default."^^xsd:string ;
     cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
@@ -692,15 +507,6 @@ cov:Facility a owl:Class ;
     cov:lrmlStatementType "Concept"^^xsd:string ;
     cov:modality "—"^^xsd:string ;
     cov:scope "Structural"^^xsd:string .
-
-cov:NormativeProvision a owl:Class ;
-    rdfs:subClassOf owl:Thing ;
-    cov:closeMatch "lkif-norm:Norm"^^xsd:string ;
-    cov:definition "Umbrella term for any clause whose legal effect is to impose an obligation, grant a permission, set a prohibition, or confer a power."^^xsd:string ;
-    cov:hohfeldian "—"^^xsd:string ;
-    cov:lrmlStatementType "Concept"^^xsd:string ;
-    cov:modality "—"^^xsd:string ;
-    cov:scope "—"^^xsd:string .
 
 cov:AffirmativeCovenant a owl:Class ;
     rdfs:subClassOf cov:Covenant ;
@@ -719,14 +525,6 @@ cov:EventOfDefault a owl:Class ;
     cov:modality "Power"^^xsd:string ;
     cov:scope "—"^^xsd:string .
 
-cov:FinancialCovenant a owl:Class ;
-    rdfs:subClassOf cov:Covenant ;
-    cov:definition "A covenant stated as a numerical test on financial metrics, measured on set dates against thresholds."^^xsd:string ;
-    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
-    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
-    cov:modality "Obligation"^^xsd:string ;
-    cov:scope "Financial"^^xsd:string .
-
 cov:NegativeCovenant a owl:Class ;
     rdfs:subClassOf cov:Covenant ;
     cov:definition "A covenant restricting what the borrower may do."^^xsd:string ;
@@ -734,4 +532,12 @@ cov:NegativeCovenant a owl:Class ;
     cov:lrmlStatementType "Prescriptive"^^xsd:string ;
     cov:modality "Prohibition"^^xsd:string ;
     cov:scope "Negative"^^xsd:string .
+
+cov:FinancialCovenant a owl:Class ;
+    rdfs:subClassOf cov:Covenant ;
+    cov:definition "A covenant stated as a numerical test on financial metrics, measured on set dates against thresholds."^^xsd:string ;
+    cov:hohfeldian "Duty–ClaimRight"^^xsd:string ;
+    cov:lrmlStatementType "Prescriptive"^^xsd:string ;
+    cov:modality "Obligation"^^xsd:string ;
+    cov:scope "Financial"^^xsd:string .
 

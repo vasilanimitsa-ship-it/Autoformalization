@@ -137,6 +137,14 @@ def main():
         print("RNC Validation FAILED")
         sys.exit(rnc_result.returncode)
 
+    # Gate 3: IRI Closure
+    print("--- Gate 3: IRI Closure ---")
+    iri_result = subprocess.run([sys.executable, "tests/iri_closure.py"], capture_output=True, text=True)
+    print(iri_result.stdout)
+    if iri_result.returncode != 0:
+        print("IRI Closure Validation FAILED")
+        sys.exit(iri_result.returncode)
+
     print("All gates green!")
 
 if __name__ == "__main__":
