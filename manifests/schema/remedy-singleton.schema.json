@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/covenant-lrml/remedy-singleton.schema.json",
+  "title": "Remedy Singleton Manifest Schema",
+  "description": "Manifest for the shared remedy spine (cardinality class 2)",
+  "type": "object",
+  "required": ["template", "roles", "slots"],
+  "properties": {
+    "template": {
+      "type": "string",
+      "enum": ["remedy-singleton"]
+    },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "bearer": { "type": "string", "description": "IRI of the Borrower" },
+        "agent": { "type": "string", "description": "IRI of the Administrative Agent" }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "properties": {
+        "defaultRate": { "type": "string" },
+        "votingThreshold": { "type": "string" },
+        "automaticTriggers": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

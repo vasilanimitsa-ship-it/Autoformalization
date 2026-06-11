@@ -27,9 +27,32 @@
 {% for pre, iri in prefixes.items() -%}
   <lrml:Prefix pre="{{ pre }}" refID="{{ iri }}"/>
 {% endfor %}
-{%- block legal_sources %}{% endblock %}
-{%- block times %}{% endblock %}
-{%- block temporal_characteristics %}{% endblock %}
-{%- block contexts %}{% endblock %}
-{%- block statements %}{% endblock %}
+
+{%- if legal_sources_content %}
+  <lrml:LegalSources>
+    {{ legal_sources_content }}
+  </lrml:LegalSources>
+{%- endif %}
+
+{%- if times_content %}
+  <lrml:Times>
+    {{ times_content }}
+  </lrml:Times>
+{%- endif %}
+
+{%- if temporal_characteristics_content %}
+  <lrml:TemporalCharacteristics>
+    {{ temporal_characteristics_content }}
+  </lrml:TemporalCharacteristics>
+{%- endif %}
+
+{%- if contexts_content %}
+{{ contexts_content }}
+{%- endif %}
+
+{%- if statements_content %}
+  <lrml:Statements key="sts-agreement">
+    {{ statements_content }}
+  </lrml:Statements>
+{%- endif %}
 </lrml:LegalRuleML>

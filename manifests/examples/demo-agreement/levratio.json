@@ -1,0 +1,22 @@
+{
+  "id": "levratio",
+  "template": "t-fin",
+  "metric": {"value": "cov:LeverageRatio", "kind": "iri"},
+  "debtVariant": {"value": "cov:TotalNetDebt", "kind": "iri"},
+  "operator": {"value": "op:LE", "kind": "iri"},
+  "threshold": {"value": "3.50", "kind": "literal", "type": "xs:decimal"},
+  "roles": {
+    "bearer": "party:Borrower",
+    "auxiliaryParty": "party:Lender"
+  },
+  "context": {
+    "testing_basis": "time:fiscalQuarterEnd"
+  },
+  "provenance": {
+    "source_url": "https://example.org/credit-agreement-2026",
+    "section_id": "7.10",
+    "char_start": 420,
+    "char_end": 580,
+    "verbatim_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

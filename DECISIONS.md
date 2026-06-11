@@ -107,6 +107,22 @@ fragment-level external references and now surface as warnings, not failures.
 | 2026-06-11 (run 2, after fixes) | same | golden #1 VALID · golden2 VALID · ex3/ex6/ex8 XSD-clean (ref-example keyref warnings only) | — (no new schema-forced change) |
 | 2026-06-11 (run 2, RNC gate) | schemas/relaxng/lrml-compact.rnc via **jing** (offline catalog → ruleml/modules-deliberation) | **ALL 5 VALID**: ex3 · ex6 · ex8 · golden #1 · golden2 | S0 gate fix (catalog rewrite target + UTF-8 console); no instance change needed → RISK-1/RISK-3 CLOSED, no D-05 |
 | 2026-06-11 (S2, both gates) | XSD + RNC, same schemas | golden #1 VALID **with Prefix block** · all 5 still VALID both gates | added `lrml:Prefix` block (cov/party/op/agr/time/fact) → **D-06** accepted as written, no shape forced; closes D-04 prefix-binding TODO |
+| 2026-06-11 (S3, factory) | same | generated agreement VALID | structural discovery → **D-07** (Context vs Contexts wrapper) |
+
+## Resolved in Step 2 (Factory & Composition)
+
+### D-07 · Root-level collection wrappers in compact syntax  [APPLIED, S3 / 2026-06-11]
+- **Schema verdict (run 2026-06-11):** `Element 'Contexts': This element is not
+  expected.` and `Element 'LegalSource': This element is not expected. Expected
+  is one of (... LegalSources ...)`
+- **Rule of thumb:**
+  - `LegalSources`, `Times`, `TemporalCharacteristics`, `Statements` ARE
+    wrappers (collections) and must contain their respective items.
+  - `Prefix` and `Context` are **naked siblings** under the root — they have
+    NO `<Prefixes>` or `<Contexts>` wrapper in the compact dialect.
+- **Applied in:** `templates/shell.lrml.j2` now wraps sources/times/TCs but
+  emits Prefixes and Contexts directly.
+- **Back-propagate to:** Document composer logic.
 
 ## External keyrefs (known, expected to be flagged by the keyref gate only if mistyped)
 - none in golden file #1 — every keyref resolves inside the document by design.

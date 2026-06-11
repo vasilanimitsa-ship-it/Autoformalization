@@ -1,0 +1,12 @@
+{
+  "template": "remedy-singleton",
+  "roles": {
+    "bearer": "party:Borrower",
+    "agent": "party:AdministrativeAgent"
+  },
+  "slots": {
+    "defaultRate": "2.00",
+    "votingThreshold": "50.1",
+    "automaticTriggers": ["cov:InsolvencyEvent"]
+  }
+}

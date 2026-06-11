@@ -1,0 +1,43 @@
+{#- ===========================================================================
+  macros.j2 — Jinja2 macros for LegalRuleML serialization.
+  Encodes the D-xx decisions so templates remain schema-valid by default.
+=========================================================================== -#}
+
+{#- D-01: RuleML slot pattern (key-child + filler-child) -#}
+{%- macro slot(key, value, kind='iri', type=None) -%}
+<ruleml:slot>
+  <ruleml:Ind>{{ key }}</ruleml:Ind>
+  {%- if kind == 'literal' -%}
+    <ruleml:Data{% if type %} xsi:type="{{ type }}"{% endif %}>{{ value }}</ruleml:Data>
+  {%- elif kind == 'iri' -%}
+    <ruleml:Ind iri="{{ value }}"/>
+  {%- elif kind == 'keyref' -%}
+    <ruleml:Ind keyref="{{ value }}"/>
+  {%- endif -%}
+</ruleml:slot>
+{%- endmacro -%}
+
+{#- D-01 / Spec Example 8: Bearer slot -#}
+{%- macro bearer(iri, label='borrower') -%}
+<ruleml:slot>
+  <lrml:Bearer iri="{{ iri }}"/>
+  <ruleml:Ind>{{ label }}</ruleml:Ind>
+</ruleml:slot>
+{%- endmacro -%}
+
+{#- AuxiliaryParty slot (similar to Bearer) -#}
+{%- macro auxiliary_party(iri, label='lender') -%}
+<ruleml:slot>
+  <lrml:AuxiliaryParty iri="{{ iri }}"/>
+  <ruleml:Ind>{{ label }}</ruleml:Ind>
+</ruleml:slot>
+{%- endmacro -%}
+
+{#- D-03: RuleML keys are CURIEs (leading colon) -#}
+{%- macro ruleml_key(id) -%}:{{ id }}{%- endmacro -%}
+
+{#- D-04: same-doc IRIs are :name CURIEs -#}
+{%- macro samedoc(id) -%}:{{ id }}{%- endmacro -%}
+
+{#- keyrefs are #id -#}
+{%- macro keyref(id) -%}#{{ id }}{%- endmacro -%}

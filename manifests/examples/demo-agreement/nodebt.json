@@ -1,0 +1,15 @@
+{
+  "id": "nodebt",
+  "template": "t-neg",
+  "prohibitedAction": "cov:IncurDebt",
+  "roles": {
+    "bearer": "party:Borrower"
+  },
+  "provenance": {
+    "source_url": "https://example.org/credit-agreement-2026",
+    "section_id": "7.01",
+    "char_start": 100,
+    "char_end": 250,
+    "verbatim_sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"
+  }
+}

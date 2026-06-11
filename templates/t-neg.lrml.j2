@@ -1,0 +1,66 @@
+{#- ===========================================================================
+  t-neg.lrml.j2 — Negative Covenant template (Cluster 3).
+  Emits a Prohibition (via ruleml:Neg + lrml:Permission or direct lrml:Prohibition if defined),
+  ReparationStatement hook, and EoD ConstitutiveStatement.
+=========================================================================== -#}
+{% import "macros.j2" as m -%}
+
+{% macro legal_sources(manifest) %}
+<lrml:LegalSource key="ls-{{ manifest.id }}"
+    sameAs="{{ manifest.provenance.source_url }}#section-{{ manifest.provenance.section_id }}"/>
+{% endmacro %}
+
+{% macro contexts(manifest) %}
+<lrml:Context key="ctx-{{ manifest.id }}">
+  <lrml:appliesSource keyref="#ls-{{ manifest.id }}"/>
+  <lrml:inScope keyref="#ps-{{ manifest.id }}"/>
+</lrml:Context>
+{% endmacro %}
+
+{% macro statements(manifest) %}
+<!-- ~~~~ Covenant: {{ manifest.id }} ~~~~ -->
+<lrml:PrescriptiveStatement key="ps-{{ manifest.id }}">
+  <ruleml:Rule key="{{ m.ruleml_key(manifest.id) }}" closure="universal">
+    <lrml:hasStrength>
+      <lrml:DefeasibleStrength key="str-{{ manifest.id }}"/>
+    </lrml:hasStrength>
+    <ruleml:then>
+      <lrml:SuborderList>
+        <!-- Negative covenants use lrml:Prohibition. It closes the list. -->
+        <lrml:Prohibition key="proh-{{ manifest.id }}">
+          {{ m.bearer(manifest.roles.bearer) }}
+          <ruleml:Atom>
+            <ruleml:Rel iri="{{ manifest.prohibitedAction }}"/>
+            <ruleml:Var>borrower</ruleml:Var>
+          </ruleml:Atom>
+        </lrml:Prohibition>
+      </lrml:SuborderList>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:PrescriptiveStatement>
+
+<lrml:ReparationStatement key="rep-{{ manifest.id }}">
+  <lrml:Reparation key="reparation-{{ manifest.id }}">
+    <lrml:appliesPenalty keyref="#accel-penaltyStatement"/>
+    <lrml:toPrescriptiveStatement keyref="#ps-{{ manifest.id }}"/>
+  </lrml:Reparation>
+</lrml:ReparationStatement>
+
+<lrml:ConstitutiveStatement key="eod-{{ manifest.id }}">
+  <ruleml:Rule key="{{ m.ruleml_key('eod-' ~ manifest.id) }}" closure="universal">
+    <lrml:hasStrength>
+      <lrml:DefeasibleStrength key="str-eod-{{ manifest.id }}"/>
+    </lrml:hasStrength>
+    <ruleml:if>
+      <lrml:Violation keyref="#ps-{{ manifest.id }}"/>
+    </ruleml:if>
+    <ruleml:then>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:EventOfDefault"/>
+        <ruleml:Ind iri="agr:Agreement"/>
+        {{ m.slot("trigger", "cov:CovenantBreach", "iri") }}
+      </ruleml:Atom>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:ConstitutiveStatement>
+{% endmacro %}

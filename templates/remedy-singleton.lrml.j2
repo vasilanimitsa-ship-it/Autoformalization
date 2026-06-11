@@ -1,0 +1,102 @@
+{#- ===========================================================================
+  remedy-singleton.lrml.j2 — The shared remedy spine (cardinality class 2).
+  HANDOFF §4.2.2. Emits the accel-penaltyStatement and its triggers.
+=========================================================================== -#}
+{% import "macros.j2" as m -%}
+
+{% macro statements(config) %}
+<!-- ~~~~ 5.2 THE penalty: #accel-penaltyStatement (keyref contract) ~~~~ -->
+<lrml:PenaltyStatement key="accel-penaltyStatement">
+  <lrml:SuborderList>
+    <!-- element 1: cure / pay (+ default interest on overdue amounts) -->
+    <lrml:Obligation key="obl-cure">
+      {{ m.bearer(config.roles.bearer | default('party:Borrower')) }}
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:cureOrPay"/>
+        <ruleml:Var>breach</ruleml:Var>
+        {%- if config.slots.defaultRate %}
+        {{ m.slot("defaultRate", config.slots.defaultRate, "literal", "xs:decimal") }}
+        {%- endif %}
+      </ruleml:Atom>
+    </lrml:Obligation>
+    <!-- element 2: holds only because element 1 was violated (suborder
+         semantics) = cure window expired uncured. A Right CLOSES the list. -->
+    <lrml:Right key="right-accelerate">
+      {{ m.bearer(config.roles.agent | default('party:AdministrativeAgent'), 'agent') }}
+      {{ m.auxiliary_party(config.roles.bearer | default('party:Borrower'), 'borrower') }}
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:accelerate"/>
+        <ruleml:Var>obligations</ruleml:Var>
+        {%- if config.slots.votingThreshold %}
+        {{ m.slot("votingThreshold", config.slots.votingThreshold, "literal", "xs:decimal") }}
+        {%- endif %}
+      </ruleml:Atom>
+    </lrml:Right>
+  </lrml:SuborderList>
+</lrml:PenaltyStatement>
+
+<!-- ~~~~ 5.5 exercising the acceleration Power (T-PENALTY part B) ~~~~ -->
+<lrml:ConstitutiveStatement key="accel-exercise-declared">
+  <ruleml:Rule key=":rule-accel-declared" closure="universal">
+    <ruleml:if>
+      <ruleml:And>
+        <ruleml:Atom>
+          <ruleml:Rel iri="cov:EventOfDefault"/>
+          <ruleml:Ind iri="agr:Agreement"/>
+        </ruleml:Atom>
+        <ruleml:Atom>
+          <ruleml:Rel iri="cov:DeclaredDue"/>
+          <ruleml:Ind iri="{{ config.roles.agent | default('party:AdministrativeAgent') }}"/>
+        </ruleml:Atom>
+      </ruleml:And>
+    </ruleml:if>
+    <ruleml:then>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:ObligationsImmediatelyDue"/>
+        <ruleml:Ind iri="agr:Agreement"/>
+      </ruleml:Atom>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:ConstitutiveStatement>
+
+<lrml:ConstitutiveStatement key="accel-exercise-automatic">
+  <ruleml:Rule key=":rule-accel-automatic" closure="universal">
+    <ruleml:if>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:InsolvencyEvent"/>
+        <ruleml:Ind iri="{{ config.roles.bearer | default('party:Borrower') }}"/>
+      </ruleml:Atom>
+    </ruleml:if>
+    <ruleml:then>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:ObligationsImmediatelyDue"/>
+        <ruleml:Ind iri="agr:Agreement"/>
+      </ruleml:Atom>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:ConstitutiveStatement>
+
+<!-- ~~~~ 5.6 the sprung pay-now obligation ~~~~ -->
+<lrml:PrescriptiveStatement key="accel-pay-now">
+  <ruleml:Rule key=":rule-pay-now" closure="universal">
+    <ruleml:if>
+      <ruleml:Atom>
+        <ruleml:Rel iri="cov:ObligationsImmediatelyDue"/>
+        <ruleml:Ind iri="agr:Agreement"/>
+      </ruleml:Atom>
+    </ruleml:if>
+    <ruleml:then>
+      <lrml:SuborderList>
+        <lrml:Obligation key="obl-pay-now">
+          {{ m.bearer(config.roles.bearer | default('party:Borrower')) }}
+          <ruleml:Atom>
+            <ruleml:Rel iri="cov:payAll"/>
+            <ruleml:Ind iri="cov:Obligations"/>
+            <ruleml:Ind iri="time:immediately"/>
+          </ruleml:Atom>
+        </lrml:Obligation>
+      </lrml:SuborderList>
+    </ruleml:then>
+  </ruleml:Rule>
+</lrml:PrescriptiveStatement>
+{% endmacro %}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/covenant-lrml/t-neg.schema.json",
+  "title": "T-NEG Manifest Schema",
+  "description": "Manifest for a Negative Covenant (Cluster 3)",
+  "type": "object",
+  "required": ["id", "template", "prohibitedAction", "roles", "provenance"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9._-]*$",
+      "description": "NCName identifier for this covenant. Used to generate document-global keys."
+    },
+    "template": {
+      "type": "string",
+      "enum": ["t-neg"]
+    },
+    "prohibitedAction": {
+      "type": "string",
+      "description": "IRI of the prohibited action (e.g., cov:IncurDebt, cov:PayDividend)"
+    },
+    "roles": {
+      "type": "object",
+      "required": ["bearer"],
+      "properties": {
+        "bearer": { "type": "string", "description": "IRI of the party bearing the obligation" },
+        "auxiliaryParty": { "type": "string", "description": "IRI of the party to whom the obligation is owed" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_url", "section_id"],
+      "properties": {
+        "source_url": { "type": "string", "format": "uri" },
+        "section_id": { "type": "string" },
+        "char_start": { "type": "integer" },
+        "char_end": { "type": "integer" },
+        "verbatim_sha256": { "type": "string" }
+      }
+    }
+  }
+}
