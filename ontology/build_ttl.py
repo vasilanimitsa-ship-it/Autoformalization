@@ -50,26 +50,12 @@ for sheet in target_sheets:
 
 print(f"Total valid classes found in workbook: {len(rows)}")
 
-# Documented exclusions: terms used in golden #1 and templates that are not in the workbook
-documented_exclusions = [
-    "cureOrPay", "accelerate", "DeclaredDue", "ObligationsImmediatelyDue", 
-    "payAll", "Obligations", "TestTriggered", "CureWindowExpired", 
-    "ConsentGiven", "Waived", "LeverageRatio", "TotalNetDebt", 
-    "ViolationOf", "DefaultExcused", "LoanToValueRatio", "IncurDebt"
-]
-
 # Pass 2: Create classes
 with onto:
     # First, create all classes from workbook inheriting from Thing
     for row in rows:
         canonical = str(row['Canonical Class']).strip()
         cls = types.new_class(canonical, (Thing,))
-        
-    # Inject documented exclusions as generic Terms (Classes) to satisfy the IRI gate
-    for term in documented_exclusions:
-        cls = types.new_class(term, (Thing,))
-        cls.definition.append("Documented exclusion: injected to support golden #1 and templates.")
-
         
     # Second, set properties and hierarchy
     for row in rows:
@@ -136,6 +122,13 @@ print(f"Ontology saved temporarily to {ntriples_path} with {len(list(onto.classe
 # Convert to turtle with correct prefix
 g = rdflib.Graph()
 g.parse(ntriples_path, format='nt')
+
+# Merge supplemental vocabulary if it exists
+supp_path = 'ontology/supplemental-vocab.ttl'
+if os.path.exists(supp_path):
+    print(f"Merging supplemental vocabulary from {supp_path}...")
+    g.parse(supp_path, format='turtle')
+
 g.bind('cov', cov_iri)
 g.serialize('ontology/covenant-ontology.ttl', format='turtle')
 

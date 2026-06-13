@@ -1,0 +1,65 @@
+@prefix cov: <https://example.org/covenant-lrml/covenant#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# -----------------------------------------------------------------------------
+# SUPPLEMENTAL VOCABULARY
+# Operational terms used in LegalRuleML templates but absent from the core
+# domain workbook. These are typed according to their syntactic usage.
+# -----------------------------------------------------------------------------
+
+cov:cureOrPay a owl:ObjectProperty ;
+    skos:definition "The right or obligation to cure a breach or pay the penalty." .
+
+cov:accelerate a owl:ObjectProperty ;
+    skos:definition "The action of accelerating a loan, making all future payments immediately due." .
+
+cov:DeclaredDue a owl:ObjectProperty ;
+    skos:definition "The state or action of declaring obligations immediately due." .
+
+cov:ObligationsImmediatelyDue a owl:ObjectProperty ;
+    skos:definition "The resulting state after acceleration where obligations are due." .
+
+cov:payAll a owl:ObjectProperty ;
+    skos:definition "The obligation to pay all outstanding amounts." .
+
+cov:TestTriggered a owl:ObjectProperty ;
+    skos:definition "Indicates that a covenant testing period or condition has been triggered." .
+
+cov:CureWindowExpired a owl:ObjectProperty ;
+    skos:definition "Indicates that the grace period or cure window has expired." .
+
+cov:ConsentGiven a owl:ObjectProperty ;
+    skos:definition "Indicates that formal consent has been given by the required parties." .
+
+cov:Waived a owl:ObjectProperty ;
+    skos:definition "Indicates that a requirement, breach, or default has been waived." .
+
+cov:ViolationOf a owl:ObjectProperty ;
+    skos:definition "A bridge relation linking a violation to the specific rule or obligation." .
+
+cov:DefaultExcused a owl:ObjectProperty ;
+    skos:definition "A state indicating that a default has been formally excused." .
+
+cov:Obligations a owl:NamedIndividual ;
+    skos:definition "The collection of all outstanding obligations under the agreement." .
+
+
+# -----------------------------------------------------------------------------
+# PENDING WORKBOOK ADDITIONS
+# These terms were identified during the S8-FIX review as belonging in the
+# core workbook. They are placed here temporarily to ensure the gate passes
+# until the owner adds them to docs/reference/Covenant-Ontology-Enriched_1.xlsx.
+# -----------------------------------------------------------------------------
+
+cov:LeverageRatio a owl:ObjectProperty ;
+    skos:definition "[PENDING WORKBOOK] The ratio of debt to another financial metric (e.g., EBITDA)." .
+
+cov:TotalNetDebt a owl:Class ;
+    skos:definition "[PENDING WORKBOOK] The total amount of debt minus cash and cash equivalents." .
+
+cov:LoanToValueRatio a owl:ObjectProperty ;
+    skos:definition "[PENDING WORKBOOK] The ratio of a loan to the value of an asset purchased." .
+
+cov:IncurDebt a owl:Class ;
+    skos:definition "[PENDING WORKBOOK] The action of taking on new debt." .

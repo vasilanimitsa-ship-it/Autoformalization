@@ -126,7 +126,13 @@ fragment-level external references and now surface as warnings, not failures.
   emits Prefixes and Contexts directly.
 - **Back-propagate to:** Document composer logic.
 
-## External keyrefs (known, expected to be flagged by the keyref gate only if mistyped)
-- none in golden file #1 — every keyref resolves inside the document by design.
-- golden file #2 (real-agreement instance) will add: `#ps-payment` (Cluster-1
-  payment obligation — defined in a future cluster), to be listed here when added.
+### D-08 · S8 IRI-Closure Gate Redesign (Separation of Authority)  [APPLIED, S8-FIX / 2026-06-13]
+- **Problem:** The IRI-closure gate was vacuous. `build_ttl.py` harvested operational terms (`cov:cureOrPay`, `cov:ViolationOf`, etc.) used in the templates and injected them as generic `owl:Class` into the ontology purely to satisfy the gate. The artifact defined its own validator.
+- **Applied:** 
+  1. **Separation of Authority:** `build_ttl.py` now only generates classes from the core workbook. A hand-authored, explicit `ontology/supplemental-vocab.ttl` file was created for operational terms.
+  2. **Strict Typing:** `tests/iri_closure.py` was rewritten to assert that a term's use matches its OWL type. `ruleml:Rel` requires `owl:ObjectProperty` (or `owl:Class` for unary predicates); `ruleml:Ind` requires `owl:Class` or `owl:NamedIndividual`.
+  3. **Red-Team Test:** Added `tests/fixtures/phantom.lrml` with a fake term (`cov:__PHANTOM_PROBE__`). The gate is accepted *only* because it provably fails this fixture.
+  4. **Per-Term Dispositions:** 
+     - 4 terms (`LeverageRatio`, `TotalNetDebt`, `LoanToValueRatio`, `IncurDebt`) were staged in the supplemental vocab pending owner addition to the core workbook.
+     - 12 terms (`cureOrPay`, `accelerate`, `DeclaredDue`, `ObligationsImmediatelyDue`, `payAll`, `Obligations`, `TestTriggered`, `CureWindowExpired`, `ConsentGiven`, `Waived`, `ViolationOf`, `DefaultExcused`) were formally defined in the supplemental vocabulary with their correct structural types (`owl:ObjectProperty` or `owl:NamedIndividual`).
+- **Status:** D-05 remains void. The gate now legitimately validates instances against an authoritative source.

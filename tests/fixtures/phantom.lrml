@@ -1,0 +1,1 @@
+<ruleml:Atom xmlns:ruleml="http://ruleml.org/spec" xmlns:cov="https://example.org/covenant-lrml/covenant#"><ruleml:Rel iri="cov:__PHANTOM_PROBE__"/></ruleml:Atom>
